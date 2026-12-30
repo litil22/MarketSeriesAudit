@@ -1,0 +1,3 @@
+# Contributing
+
+Contributions welcome. For nontrivial changes, open an issue describing exact identity/date/measurement semantics and a minimal synthetic reproduction. Avoid proprietary or person-identifying records. Include deterministic tests; preserve source labels, exact units and flags and never fabricate missing values. Run `python -m unittest discover -s tests -v` after installing the package. Do not use live network services in tests. AI-assisted contributions are welcome when clearly identified where relevant and independently tested by contributors. Keep scope limited, consider malformed files and performance bounds, and describe any limitations. Review is required before merging changes. No claims of endorsements or domain-data authority.

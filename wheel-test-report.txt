@@ -1,0 +1,41 @@
+test_all_identity_dimensions_separate (test_audit.AuditTests.test_all_identity_dimensions_separate) ... ok
+test_annual_gap (test_audit.AuditTests.test_annual_gap) ... ok
+test_bad_age_limit (test_audit.AuditTests.test_bad_age_limit) ... ok
+test_bom (test_audit.AuditTests.test_bom) ... ok
+test_case_mismatch_not_normalized (test_audit.AuditTests.test_case_mismatch_not_normalized) ... ok
+test_clean_exact_change (test_audit.AuditTests.test_clean_exact_change) ... ok
+test_cli_exit_clean (test_audit.AuditTests.test_cli_exit_clean) ... ok
+test_cli_exit_fatal (test_audit.AuditTests.test_cli_exit_fatal) ... ok
+test_cli_exit_findings (test_audit.AuditTests.test_cli_exit_findings) ... ok
+test_conflict_quarantines_all (test_audit.AuditTests.test_conflict_quarantines_all) ... ok
+test_duplicate_header_fatal (test_audit.AuditTests.test_duplicate_header_fatal) ... ok
+test_duplicates_same_decimal (test_audit.AuditTests.test_duplicates_same_decimal) ... ok
+test_exact_boundary_not_stale (test_audit.AuditTests.test_exact_boundary_not_stale) ... ok
+test_future_rejected (test_audit.AuditTests.test_future_rejected) ... ok
+test_gap_bounded (test_audit.AuditTests.test_gap_bounded) ... ok
+test_gap_exact (test_audit.AuditTests.test_gap_exact) ... ok
+test_identity_malformed (test_audit.AuditTests.test_identity_malformed) ... ok
+test_impossible_day_rejected (test_audit.AuditTests.test_impossible_day_rejected) ... ok
+test_invalid_numeric_variants (test_audit.AuditTests.test_invalid_numeric_variants) ... ok
+test_invalid_utf8 (test_audit.AuditTests.test_invalid_utf8) ... ok
+test_leap_day_daily (test_audit.AuditTests.test_leap_day_daily) ... ok
+test_missing_file (test_audit.AuditTests.test_missing_file) ... ok
+test_missing_header_fatal (test_audit.AuditTests.test_missing_header_fatal) ... ok
+test_missing_value_not_zero (test_audit.AuditTests.test_missing_value_not_zero) ... ok
+test_month_requires_exact_grain (test_audit.AuditTests.test_month_requires_exact_grain) ... ok
+test_non_price_negative_no_percentage (test_audit.AuditTests.test_non_price_negative_no_percentage) ... ok
+test_not_header_only_ok (test_audit.AuditTests.test_not_header_only_ok) ... ok
+test_oversize (test_audit.AuditTests.test_oversize) ... ok
+test_record_cap (test_audit.AuditTests.test_record_cap) ... ok
+test_shape_error (test_audit.AuditTests.test_shape_error) ... ok
+test_sort_and_decimal_precision (test_audit.AuditTests.test_sort_and_decimal_precision) ... ok
+test_stale_calendar_period (test_audit.AuditTests.test_stale_calendar_period) ... ok
+test_unknown_header_fatal (test_audit.AuditTests.test_unknown_header_fatal) ... ok
+test_untrusted_header_cannot_inject_terminal_controls (test_audit.AuditTests.test_untrusted_header_cannot_inject_terminal_controls) ... ok
+test_valid_plus_invalid_same_period_not_usable (test_audit.AuditTests.test_valid_plus_invalid_same_period_not_usable) ... ok
+test_zero_baseline_no_percentage (test_audit.AuditTests.test_zero_baseline_no_percentage) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.052s
+
+OK

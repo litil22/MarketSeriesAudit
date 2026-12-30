@@ -1,0 +1,9 @@
+country,market_id,commodity,subtype,unit,currency,grain,measure,date,value,source
+AF,DEMO-KABUL,wheat,grain,kg,AFN,monthly,retail_price,2026-01,30,synthetic
+AF,DEMO-KABUL,wheat,grain,kg,AFN,monthly,retail_price,2026-02,32,synthetic
+AF,DEMO-KABUL,wheat,grain,kg,AFN,monthly,retail_price,2026-03,31,synthetic
+AF,DEMO-KABUL,wheat,flour,kg,AFN,monthly,retail_price,2026-01,45,synthetic
+AF,DEMO-KABUL,wheat,flour,kg,AFN,monthly,retail_price,2026-03,46,synthetic
+AF,DEMO-OTHER,wheat,grain,kg,AFN,monthly,retail_price,2026-01,27,synthetic
+AF,DEMO-OTHER,wheat,grain,kg,AFN,monthly,retail_price,2026-01,28,synthetic
+IN,DEMO-DELHI,rice,milled,tonne,NONE,annual,production,2025,100,synthetic

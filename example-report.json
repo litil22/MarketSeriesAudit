@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-03-01",
+  "max_age_periods_by_grain": 3,
+  "input_rows": 8,
+  "series_count": 4,
+  "finding_count": 3,
+  "issues": [],
+  "series": [
+    {
+      "identity": {
+        "country": "AF",
+        "market_id": "DEMO-KABUL",
+        "commodity": "wheat",
+        "subtype": "flour",
+        "unit": "kg",
+        "currency": "AFN",
+        "grain": "monthly",
+        "measure": "retail_price",
+        "source": "synthetic"
+      },
+      "status": "warning",
+      "coverage": {
+        "first_period": "2026-01",
+        "last_period": "2026-03",
+        "expected_periods": 3,
+        "usable_periods": 2,
+        "missing_periods": 1,
+        "missing_examples": [
+          "2026-02"
+        ],
+        "coverage_ratio": "0.666667",
+        "age_periods": 0,
+        "stale": false
+      },
+      "same_value_duplicate_rows": 0,
+      "conflicting_periods": [],
+      "statistics": {
+        "min": "45",
+        "max": "46",
+        "first_value": "45",
+        "last_value": "46",
+        "absolute_change": "1",
+        "percent_change": "2.222222",
+        "interpretation": "Observed endpoints only; no interpolation, forecast, demand, inventory or shortage inference."
+      },
+      "issues": [
+        {
+          "code": "missing_periods",
+          "severity": "warning",
+          "row": null,
+          "message": "1 periods between endpoints are not usable"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "country": "AF",
+        "market_id": "DEMO-KABUL",
+        "commodity": "wheat",
+        "subtype": "grain",
+        "unit": "kg",
+        "currency": "AFN",
+        "grain": "monthly",
+        "measure": "retail_price",
+        "source": "synthetic"
+      },
+      "status": "ok",
+      "coverage": {
+        "first_period": "2026-01",
+        "last_period": "2026-03",
+        "expected_periods": 3,
+        "usable_periods": 3,
+        "missing_periods": 0,
+        "missing_examples": [],
+        "coverage_ratio": "1",
+        "age_periods": 0,
+        "stale": false
+      },
+      "same_value_duplicate_rows": 0,
+      "conflicting_periods": [],
+      "statistics": {
+        "min": "30",
+        "max": "32",
+        "first_value": "30",
+        "last_value": "31",
+        "absolute_change": "1",
+        "percent_change": "3.333333",
+        "interpretation": "Observed endpoints only; no interpolation, forecast, demand, inventory or shortage inference."
+      },
+      "issues": []
+    },
+    {
+      "identity": {
+        "country": "AF",
+        "market_id": "DEMO-OTHER",
+        "commodity": "wheat",
+        "subtype": "grain",
+        "unit": "kg",
+        "currency": "AFN",
+        "grain": "monthly",
+        "measure": "retail_price",
+        "source": "synthetic"
+      },
+      "status": "error",
+      "coverage": {
+        "first_period": "2026-01",
+        "last_period": "2026-01",
+        "expected_periods": 1,
+        "usable_periods": 0,
+        "missing_periods": 1,
+        "missing_examples": [
+          "2026-01"
+        ],
+        "coverage_ratio": "0",
+        "age_periods": null,
+        "stale": null
+      },
+      "same_value_duplicate_rows": 0,
+      "conflicting_periods": [
+        "2026-01"
+      ],
+      "statistics": null,
+      "issues": [
+        {
+          "code": "conflicting_values",
+          "severity": "error",
+          "row": null,
+          "message": "2026-01 has 2 distinct values; no canonical value selected"
+        },
+        {
+          "code": "missing_periods",
+          "severity": "warning",
+          "row": null,
+          "message": "1 periods between endpoints are not usable"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "country": "IN",
+        "market_id": "DEMO-DELHI",
+        "commodity": "rice",
+        "subtype": "milled",
+        "unit": "tonne",
+        "currency": "NONE",
+        "grain": "annual",
+        "measure": "production",
+        "source": "synthetic"
+      },
+      "status": "ok",
+      "coverage": {
+        "first_period": "2025",
+        "last_period": "2025",
+        "expected_periods": 1,
+        "usable_periods": 1,
+        "missing_periods": 0,
+        "missing_examples": [],
+        "coverage_ratio": "1",
+        "age_periods": 1,
+        "stale": false
+      },
+      "same_value_duplicate_rows": 0,
+      "conflicting_periods": [],
+      "statistics": {
+        "min": "100",
+        "max": "100",
+        "first_value": "100",
+        "last_value": "100",
+        "absolute_change": null,
+        "percent_change": null,
+        "interpretation": "Observed endpoints only; no interpolation, forecast, demand, inventory or shortage inference."
+      },
+      "issues": []
+    }
+  ],
+  "limitations": [
+    "Exact source-provided identity labels, including source and measurement kind; no fuzzy matching, currency/quantity conversion, market aggregation or date resampling.",
+    "User supplies reliable country, market, measure and subtype identities. This tool does not independently authenticate provenance.",
+    "Coverage is internal to each observed interval, not a census or guaranteed reporting frequency. Age uses time periods rather than days.",
+    "Descriptive values only: no demand, consumer counts, stock, or forecasts."
+  ]
+}
