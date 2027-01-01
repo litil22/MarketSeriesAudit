@@ -63,17 +63,28 @@ def _read(stream: TextIO, as_of: dt.date, max_age_periods: int) -> dict:
         input_rows+=1
         line=reader.line_num
         if input_rows>MAX_ROWS:raise AuditError(f'more than {MAX_ROWS} data records')
-        if None in row or any(v is None for v in row.values()):
-            global_issues.append(issue('row_shape','row has too many/few fields',row=line,severity='error'));continue
+        malformed = None in row or any(v is None for v in row.values())
+        shape_issue = issue('row_shape','row has too many/few fields',row=line,severity='error') if malformed else None
         vals=tuple(row[f] for f in IDENTITY)
-        if any(not TOKEN.fullmatch(v) or v!=v.strip() for v in vals):
-            global_issues.append(issue('identity','identity fields must be nonempty, exact ASCII tokens without leading/trailing whitespace',row=line,severity='error'));continue
+        if any(v is None or not TOKEN.fullmatch(v) or v!=v.strip() for v in vals):
+            global_issues.append(shape_issue or issue('identity','identity fields must be nonempty, exact ASCII tokens without leading/trailing whitespace',row=line,severity='error'));continue
         country,market,commodity,subtype,unit,currency,grain,measure,source=vals
         if not ISO2.fullmatch(country) or not CURRENCY.fullmatch(currency) or grain not in GRAINS:
-            global_issues.append(issue('identity','country must be an uppercase 2-letter code; currency uppercase 3-letter or NONE; grain daily/monthly/annual',row=line,severity='error'));continue
+            global_issues.append(shape_issue or issue('identity','country must be an uppercase 2-letter code; currency uppercase 3-letter or NONE; grain daily/monthly/annual',row=line,severity='error'));continue
         if measure=='price' or (measure in PRICE_MEASURES and currency=='NONE') or (measure not in PRICE_MEASURES and currency!='NONE'):
-            global_issues.append(issue('identity','use retail_price/wholesale_price/farmgate_price with currency; non-price measures require NONE',row=line,severity='error'));continue
+            global_issues.append(shape_issue or issue('identity','use retail_price/wholesale_price/farmgate_price with currency; non-price measures require NONE',row=line,severity='error'));continue
         g=groups[vals]
+        if shape_issue:
+            # The identity is known, but a malformed record is never a usable
+            # observation, even if another row reports a value for its period.
+            g['issues'].append(shape_issue)
+            if row['date'] is not None:
+                try:
+                    p,d=period(row['date'],grain)
+                    if d<=as_of:g['invalid_dates'].add(p)
+                except ValueError:
+                    pass  # Do not invent an endpoint for a malformed/invalid date.
+            continue
         try:
             p,d=period(row['date'],grain)
             if d>as_of: raise ValueError('date is later than as_of')

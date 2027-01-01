@@ -61,6 +61,38 @@ class AuditTests(unittest.TestCase):
   self.path.write_text(",".join(REQUIRED+("\x1b[31m",))+"\n")
   with self.assertRaises(AuditError) as ctx:audit_csv(self.path)
   self.assertNotIn("\x1b",str(ctx.exception))
+ def write_raw(self,rows,fields=REQUIRED):
+  with self.path.open('w',encoding='utf8',newline='') as f:
+   w=csv.writer(f);w.writerow(fields);w.writerows(rows)
+  return audit_csv(self.path,as_of=AS_OF)
+ def test_shape_error_known_identity_quarantines_series_and_date(self):
+  vals=[BASE[f] for f in REQUIRED[:-2]]
+  res=self.write_raw([vals+['2026-01','10'],vals+['2026-02'],vals+['2026-03','15']])
+  series=res['series'][0]
+  self.assertEqual(series['status'],'error')
+  self.assertIsNone(series['statistics'])
+  self.assertEqual(series['coverage']['missing_examples'],['2026-02'])
+  self.assertEqual(series['coverage']['usable_periods'],2)
+  self.assertEqual([i['code'] for i in series['issues']],['row_shape','missing_periods'])
+ def test_shape_error_duplicate_period_unusable_unrelated_series_preserved(self):
+  vals=[BASE[f] for f in REQUIRED[:-2]]
+  other=[r(source='other')[f] for f in REQUIRED]
+  report=self.write_raw([vals+['2026-01','10'], vals+['2026-02','12'], vals+['2026-02','12','unexpected'],other])
+  by_source={s['identity']['source']:s for s in report['series']}
+  bad=by_source['synthetic']; good=by_source['other']
+  self.assertEqual(bad['status'],'error');self.assertIsNone(bad['statistics'])
+  self.assertEqual(bad['coverage']['usable_periods'],1)
+  self.assertEqual(bad['coverage']['missing_examples'],['2026-02'])
+  self.assertEqual(good['status'],'ok');self.assertEqual(good['statistics']['first_value'],'10')
+ def test_truncated_date_with_known_identity_quarantines_no_invented_period(self):
+  vals=[BASE[f] for f in REQUIRED[:-2]]
+  report=self.write_raw([vals+['2026-01','10'], vals])
+  series=report['series'][0]
+  self.assertEqual(series['status'],'error');self.assertIsNone(series['statistics'])
+  self.assertEqual(series['coverage']['first_period'],'2026-01')
+  self.assertEqual(series['coverage']['last_period'],'2026-01')
+  self.assertEqual(series['coverage']['expected_periods'],1)
+  self.assertEqual([i['code'] for i in series['issues']],['row_shape'])
  def test_shape_error(self):self.path.write_text(','.join(REQUIRED)+'\nAF,DEMO\n');self.assertEqual(audit_csv(self.path,as_of=AS_OF)['issues'][0]['code'],'row_shape')
  def test_missing_file(self):self.assertRaises(AuditError,audit_csv,self.path)
  def test_bom(self):self.write([r()]);self.path.write_bytes(b'\xef\xbb\xbf'+self.path.read_bytes());self.assertEqual(audit_csv(self.path,as_of=AS_OF)['series_count'],1)
